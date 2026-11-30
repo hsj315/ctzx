@@ -76,7 +76,20 @@ tbody tr:hover { background: var(--chip-bg); }
 .ov-body th, .ov-body td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--grid); }
 .ov-body th { color: var(--text-secondary); font-weight: 600; background: var(--chip-bg); }
 tbody tr.clickable { cursor: pointer; }
+#rulesOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 100; }
+#rulesOverlay.open { display: block; }
+.ru-body h2 { font-size: 18px; margin: 2px 0 4px; }
+.ru-body h3 { font-size: 15px; margin: 20px 0 6px; padding-top: 10px; border-top: 1px solid var(--grid); }
+.ru-body p, .ru-body li { font-size: 13.5px; line-height: 1.8; color: var(--text-primary); }
+.ru-body ul { margin: 4px 0 4px 20px; }
+.ru-body table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0; }
+.ru-body th, .ru-body td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.ru-body th { color: var(--text-secondary); font-weight: 600; background: var(--chip-bg); }
+.ru-body code { background: var(--chip-bg); border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+.ru-formula { background: var(--chip-bg); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 6px 0; font-weight: 600; }
+#rulesBtn { background: var(--chip-bg); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13px; margin-right: 8px; }
 /*CARDS-INJ-END*/
+
 
 
 
@@ -97,7 +110,7 @@ tbody tr.clickable { cursor: pointer; }
     <h1>城投转型重点主体 · 五类归属 × 独立造血</h1>
     <div class="sub">城投转型双维评估 ｜ 数据基准：2025年报 ｜ 覆盖率 =（经营现金流净额 + 投资收益现金 − 补贴）÷ 付息付现</div>
   </div>
-  <button id="themeBtn">🌙 深色</button>
+  <div><button id="rulesBtn">📖 评分规则</button><button id="themeBtn">🌙 深色</button></div>
 </header>
 
 <div class="tiles">
@@ -159,6 +172,79 @@ tbody tr.clickable { cursor: pointer; }
   </div>
 </div>
 <!--CARDS-INJ-END-->
+<!--CARDS-INJ-START-->
+<div id="rulesOverlay">
+  <div class="ov-panel">
+    <div class="ov-head">
+      <button id="rulesClose">&larr; 返回总览</button>
+      <span style="color:var(--muted);font-size:12.5px">口径版本：2026-11-30</span>
+    </div>
+    <div class="ov-body ru-body">
+      <h2>五类评分规则 · 判定手册（网页版）</h2>
+      <p style="color:var(--text-secondary)">每类得分 0–100，归类取最高分（argmax）；<b>最高分&lt;60 且与次高差&lt;15 → 综合类</b>。数据基准：2025年报；取数优先级：三表 &gt; 附注 &gt; 募集说明书 &gt; 评级报告。</p>
+
+      <h3>① 传统平台</h3>
+      <div class="ru-formula">传统平台 = 0.7 × 城市沉淀资产占比分 ＋ 0.3 × 补贴依赖度分</div>
+      <ul>
+        <li><b>城市沉淀资产</b> = 开发成本性质存货 ＋ 公益性房屋建筑物 ＋ 市政在建工程 ＋ 持有物业（投资性房地产）＋ 政府往来应收（其他应收款须经前五名验证政府占比）</li>
+        <li>占比 = 沉淀资产 ÷ 总资产；<b>锚点 10%→0分、40%→100分</b>（147家分布 P25–P75 校准）</li>
+        <li><b>补贴依赖度</b> = 其他收益 ÷（经营活动现金流入小计 ＋ 投资活动现金流入小计）；<b>锚点 1%→0分、10%→100分</b>（147家 P75–P97 校准）</li>
+        <li>权重 70/30（2026-11-30 由 50/50 调整）：沉淀资产是资产负债表直接证据；低补贴≠市场化（补贴低只是输血方式不同），故资产权重为主</li>
+      </ul>
+
+      <h3>② 公用事业</h3>
+      <div class="ru-formula">公用事业 = 公用板块收入占比分（锚点 0→50% 线性）</div>
+      <ul>
+        <li><b>公用口径</b> = 供水/污水/燃气/热力/公交/公共交通/公共事业/固废/轨交地铁等<b>民生供应</b></li>
+        <li><b>排除</b>：电力/能源/光伏/风电/新能源等市场化电力业务（恒健控股、海淀国投案）</li>
+        <li><b>例外</b>：供热型热电联产算公用——明显不是市场化电力公司（临沂案，2026-11-30）</li>
+        <li><b>通行费/高速/路桥不算公用</b>，归传统城投板块（其中有真造血能力的业务）（南昌建投案，2026-11-30）；港口/机场/交通运输同步移出公用（外推，待裁定）</li>
+      </ul>
+
+      <h3>③ 园区运营</h3>
+      <div class="ru-formula">园区运营 = avg（园区板块收入占比分[锚20%→60%]，投资性房地产占总资产比分[锚10%→40%]）</div>
+      <ul>
+        <li>园区词族：园区/物业/租金/租赁/厂房/写字楼/标准厂房（排除融资租赁）</li>
+      </ul>
+
+      <h3>④ 国有资本经营</h3>
+      <div class="ru-formula">国有资本经营 = avg（市场化板块收入占比分[锚30%→80%]，营收强度分[锚5%→30%]）</div>
+      <ul>
+        <li>市场化板块 = 客户付钱的经营收入（含贸易；贸易毛利率&lt;3% 标注注水，成色检验处理）</li>
+        <li>营收强度 = 营业收入 ÷ 总资产</li>
+      </ul>
+
+      <h3>⑤ 产业投资</h3>
+      <div class="ru-formula">产业投资 = avg（投资收益占比分[锚10%→60%]，投资类资产占比分[锚5%→50%]）</div>
+      <ul>
+        <li>投资收益占比 = 投资收益 ÷（营业收入 ＋ 投资收益 ＋ 金融类收入 ＋ 资产处置收益）</li>
+        <li>投资类资产 = 长期股权投资 ＋ 其他权益工具 ＋ 其他非流动金融资产 ＋ 交易性金融资产 ＋ 债权投资 ＋ 发放贷款及垫款</li>
+      </ul>
+
+      <h3>独立造血覆盖率（与分类无关的统一检验）</h3>
+      <div class="ru-formula">覆盖率 =（经营现金流净额 ＋ 取得投资收益收到的现金 − 其他收益）÷ 分配股利、利润或偿付利息支付的现金</div>
+      <ul>
+        <li>分档：<b>≥1 真造血 ｜ 0.6–1 半造血 ｜ 0–0.6 弱造血 ｜ &lt;0 负造血</b></li>
+        <li>分子用 OCF 净额（贸易/建工/房地产收现大付现也大，毛收现会虚高）</li>
+        <li>分母含资本化利息（准则口径）＋少量股利噪音（偏保守）</li>
+        <li>金融类主体 OCF 口径失真（如渝富资本），覆盖率为账面值需注记</li>
+        <li>五类框架回答"钱应该从哪来"（方向），覆盖率回答"钱真的来了吗"（成色）——成色不好即假转型</li>
+      </ul>
+
+      <h3>裁决记录（逐案裁定，新 case 接续追加）</h3>
+      <table>
+        <tr><th>日期</th><th>裁决</th><th>案例</th></tr>
+        <tr><td>2026-11-30</td><td>山东机场删除出样本（已属产业主体，与城投转型无关）</td><td>山东机场</td></tr>
+        <tr><td>2026-11-30</td><td>通行费/高速/路桥移出公用事业口径，归传统城投板块</td><td>南昌建投（综合类→传统平台）</td></tr>
+        <tr><td>2026-11-30</td><td>传统平台权重 50/50 → 70/30（资产/补贴）</td><td>全量：南昌产投、重庆市地产、涪陵国投、济南西城由综合类改判传统平台</td></tr>
+        <tr><td>2026-11-30</td><td>供热型热电联产算公用（供热词优先于"发电"排除词）</td><td>临沂城建（公用 0→14）</td></tr>
+        <tr><td>2026-11-30</td><td>内部评级不得出现在网页版（本地卡片保留）</td><td>全部</td></tr>
+        <tr><td>待定</td><td>固废/环保类是否算公用；港口/机场/交通运输的外推移出；"现代产业投资运营"收入是否计入产业投资口径；金融主体 OCF 失真注记法</td><td>南昌市政、山东财金、渝富资本等</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<!--CARDS-INJ-END-->
 <div class="tooltip" id="tip"></div>
 </div>
 <script>
@@ -213,6 +299,7 @@ const DATA = [
 ["宣城国资","传统平台",48.4,3.92,"真","债务极轻（付息3.15亿）覆盖近4倍"],
 ["宣城国资运营","综合类",52.3,1.30,"真","铝型材32%实业派，覆盖1.30"]
 ].map((d,i)=>({i:i+1,name:d[0],cls:d[1],score:d[2],cov:d[3],blood:d[4],note:d[5]}));
+
 
 
 
@@ -400,6 +487,9 @@ if(window.matchMedia('(prefers-color-scheme: dark)').matches){ document.document
 
 
 
+
+
+
 /*CARDS-INJ-START*/
 // ---------- card overlay ----------
 const ORDER = DATA.map(d=>d.i);           // 可用卡片序号(山东机场已删, i=25缺号)
@@ -457,10 +547,20 @@ function openCard(i){
 }
 function closeCard(){ document.getElementById('overlay').classList.remove('open'); document.body.style.overflow=''; }
 document.getElementById('ovClose').addEventListener('click', closeCard);
+document.getElementById('rulesBtn').addEventListener('click', ()=>{
+  document.getElementById('rulesOverlay').classList.add('open'); document.body.style.overflow='hidden'; });
+document.getElementById('rulesClose').addEventListener('click', ()=>{
+  document.getElementById('rulesOverlay').classList.remove('open'); document.body.style.overflow=''; });
+document.getElementById('rulesOverlay').addEventListener('click', e=>{
+  if(e.target.id==='rulesOverlay'){ e.target.classList.remove('open'); document.body.style.overflow=''; } });
 document.getElementById('overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeCard(); });
 document.getElementById('ovPrev').addEventListener('click', ()=>navCard(-1));
 document.getElementById('ovNext').addEventListener('click', ()=>navCard(1));
 document.addEventListener('keydown', e=>{
+  if(document.getElementById('rulesOverlay').classList.contains('open')){
+    if(e.key==='Escape'){ document.getElementById('rulesOverlay').classList.remove('open'); document.body.style.overflow=''; }
+    return;
+  }
   if(!document.getElementById('overlay').classList.contains('open')) return;
   if(e.key==='Escape') closeCard();
   if(e.key==='ArrowLeft') navCard(-1);
