@@ -131,6 +131,7 @@ tbody tr.clickable { cursor: pointer; }
 
 
 
+
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(2,1fr); } }
 </style>
 </head>
@@ -281,6 +282,7 @@ tbody tr.clickable { cursor: pointer; }
         <tr><td>2026-11-30</td><td>注水贸易（毛利率&lt;3%）从收入类指标分子分母同剔；49家五维全部实算补全</td><td>8家受影响；南昌市政→公用事业（剔后公用占66%）、重庆渝富控股→综合类（公用56.8/国资42.6）</td></tr>
         <tr><td>2026-11-30</td><td>综合类阈值：次高差<15改为<20（低分混合体不应勉强单一归类）</td><td>天津城建（公用43.4/国资28.0，差15.4）改判综合类</td></tr>
         <tr><td>2026-11-30</td><td>存货"库存商品"默认不计沉淀（完工待售房产记开发产品科目）；公租房/保障性租赁住房（含特许经营权）归园区运营；城建专项资金（计入资本公积）不纳入补贴依赖度</td><td>重庆城建投（园区17%仍低于下锚、公用6.0→0、判定不变）</td></tr>
+        <tr><td>2026-11-30</td><td>商品房开发成本/开发产品维持计入沉淀（本地房企与政府、土地财政同源，视同广义政府占款）；收入端归市场、资产端归沉淀系有意并存，不再逐家拆商品房/代建</td><td>重庆市地产（沉淀53.9%维持，判定不变）</td></tr>
         <tr><td>2026-11-30</td><td>投资性房地产一律不计入城市沉淀资产（收租经营资产，非政府欠条）；沉淀=开发成本性质存货+公益性房屋+市政在建+政府占款</td><td>南昌产投（沉淀57.0%→3.9%，传统平台→产业投资68.2）</td></tr>
         <tr><td>2026-11-30</td><td>造血改双口径定档（OCF口径×核心口径），真=双≥1/半=恰一≥1/弱=均&lt;1至少一≥0/负=双&lt;0</td><td>全量：真7/半18/弱14/负10，双优6家</td></tr>
         <tr><td>待定</td><td>港口/机场/交通运输的外推移出；"现代产业投资运营"收入是否计入产业投资口径；金融主体 OCF 失真注记法</td><td>南昌市政、山东财金、渝富资本等</td></tr>
@@ -343,6 +345,7 @@ const DATA = [
 ["宣城国资","传统平台",48.4,3.92,-2.21,"半","债务极轻（付息3.15亿）覆盖近4倍"],
 ["宣城国资运营","综合类",52.3,1.3,-0.56,"半","铝型材32%实业派，覆盖1.30"]
 ].map((d,i)=>({i:i+1,name:d[0],cls:d[1],score:d[2],cov:d[3],core:d[4],blood:d[5],note:d[6]}));
+
 
 
 
@@ -530,6 +533,9 @@ document.getElementById('themeBtn').addEventListener('click',function(){
   r.dataset.theme=dark?'light':'dark'; this.textContent=dark?'🌙 深色':'☀️ 浅色'; render();
 });
 if(window.matchMedia('(prefers-color-scheme: dark)').matches){ document.documentElement.dataset.theme='dark'; document.getElementById('themeBtn').textContent='☀️ 浅色'; }
+
+
+
 
 
 
